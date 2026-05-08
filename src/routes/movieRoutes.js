@@ -1,12 +1,19 @@
 import express from "express";
 // TODO (ejercicio 1): importar getAllMoviesController desde movieController.js
+
 // TODO (ejercicio 2): importar getMovieController y authMiddleware
+import { getAllMoviesController, getMovieController, getAwardWinnersController, searchMoviesController} from "../controllers/movieController.js";
+import { authMiddleware } from "../middleware/authMiddleware.js";
 // TODO (ejercicio 4): importar getAwardWinnersController
 // TODO (ejercicio 5): importar searchMoviesController
 
 const router = express.Router();
 
 // TODO (ejercicio 1): GET /  → getAllMoviesController
+router.get("/", getAllMoviesController);
+router.get("/winners", getAwardWinnersController);
+router.get("/search", searchMoviesController);
+router.get("/:id", authMiddleware, getMovieController);
 // TODO (ejercicio 4): GET /winners → getAwardWinnersController  ⚠️ debe ir ANTES de /:id
 // TODO (ejercicio 5): GET /search → searchMoviesController       ⚠️ debe ir ANTES de /:id
 // TODO (ejercicio 2): GET /:id → authMiddleware, getMovieController
