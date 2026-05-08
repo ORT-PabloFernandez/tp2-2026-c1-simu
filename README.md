@@ -18,7 +18,7 @@ Es tu primer día en [cinestream.io](http://cinestream.io) y tu Líder Técnico 
 > 7. Ya están implementados y funcionando los siguientes endpoints de usuarios:
 >    - `POST /api/users/register` → body: `{ name, email, password }`
 >    - `POST /api/users/login` → body: `{ email, password }` — devuelve un JWT token
->    - `GET /api/users` *(requiere token)* → lista todos los usuarios
+>    - `GET /api/users` _(requiere token)_ → lista todos los usuarios
 >    - `GET /api/users/:id` → detalle de un usuario
 
 > ### TUS TAREAS SON LAS SIGUIENTES POR ORDEN DE PRIORIDAD
@@ -71,9 +71,9 @@ Si ya terminaste, o son las 10:00, asegurate de seguir los siguientes pasos para
 
 Completá la siguiente tabla con los endpoints que implementaste. Especificá los parámetros si los hubiera.
 
-| Método | Endpoint | Parámetros | Requiere token | Descripción |
-|--------|----------|------------|----------------|-------------|
-| GET | `/api/movies` | `page`, `limit`, `genre` (opcional) | No | Listado de películas paginado |
-| GET | `/api/movies/winners` | — | No | Top 10 películas con más premios |
-| GET | `/api/movies/search` | `q` (texto a buscar) | No | Búsqueda de películas por título |
-| GET | `/api/movies/:id` | `id` (ObjectId) | Sí | Detalle de una película |
+| Método | Endpoint              | Parámetros                          | Requiere token | Descripción                      |
+| ------ | --------------------- | ----------------------------------- | -------------- | -------------------------------- |
+| GET    | `/api/movies`         | `page`, `limit`, `genre` (opcional) | No             | Listado de películas paginado    |
+| GET    | `/api/movies/winners` | —                                   | No             | Top 10 películas con más premios |
+| GET    | `/api/movies/search`  | `q` (texto a buscar)                | No             | Búsqueda de películas por título |
+| GET    | `/api/movies/:id`     | `id` (ObjectId)                     | Sí             | Detalle de una película          |
