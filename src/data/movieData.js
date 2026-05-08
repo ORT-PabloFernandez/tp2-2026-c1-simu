@@ -1,16 +1,39 @@
 import { getDb } from "./connection.js";
 import { ObjectId } from "mongodb";
+import { PAGE_DEFAULT, LIMIT_DEFAULT } from "../constants/index.js";
 
 // TODO (ejercicio 1): implementar paginación igual que en findAllUsers (ver src/data/userData.js)
 // Recibe { page, limit } y retorna el array de películas de esa página
-export async function findAllMovies({ page = 1, limit = 20 } = {}) {
+export async function findAllMovies({
+  page = PAGE_DEFAULT,
+  limit = LIMIT_DEFAULT,
+  genre,
+} = {}) {
+  const db = getDb();
+  const skip = (page - 1) * limit;
 
+  const withGenre = genre ? { genres: genre } : {};
+
+  const movies = await db
+    .collection("movies")
+    .find(withGenre)
+    .skip(skip)
+    .limit(limit)
+    .toArray();
+
+  return movies;
 }
 
 // TODO (ejercicio 2): buscar una película por su _id usando new ObjectId(id)
 // Retornar null si no existe
 export async function findMovieById(id) {
+  const db = getDb();
 
+  const movie = await db
+    .collection("movies")
+    .findOne({ _id: new ObjectId(id) });
+
+  return movie;
 }
 
 // TODO (ejercicio 4): traer las películas que ganaron al menos 1 premio
@@ -18,7 +41,14 @@ export async function findMovieById(id) {
 // Ordenar por awards.wins de mayor a menor: .sort({ "awards.wins": -1 })
 // Limitar a los primeros 10 resultados
 export async function findAwardWinners() {
-
+  const db = getDb();
+  const winners = await db
+    .collection("movies")
+    .find({ "awards.wins": { $gt: 0 } })
+    .sort({ "awards.wins": -1 })
+    .limit(10)
+    .toArray();
+  return winners;
 }
 
 // TODO (ejercicio 5): buscar películas cuyo título contenga el texto recibido
@@ -26,5 +56,11 @@ export async function findAwardWinners() {
 // El parámetro $options: "i" hace la búsqueda case-insensitive
 // Limitar a 20 resultados
 export async function findMoviesByTitle(query) {
-
+  const db = getDb();
+  const movies = await db
+    .collection("movies")
+    .find({ title: { $regex: query, $options: "i" } })
+    .limit(20)
+    .toArray();
+  return movies;
 }
