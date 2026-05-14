@@ -48,5 +48,17 @@ export async function getAwardWinnersController(req, res) {
 // Si no viene `q`, responder 400 con mensaje "Se requiere un término de búsqueda"
 // Si viene, llamar a searchMoviesByTitle y responder con el array. Manejar errores con status 500.
 export async function searchMoviesController(req, res) {
-
+    try {
+        const query = req.query.q;
+        
+        if(!query){
+            return res.status(404).json({message: "Pelicula no encontrada"});
+        }
+        const movies = await searchMoviesByTitle(query);
+        res.json(movies);
+        
+    } catch (error){
+        console.error("Error fetching movies ", error);
+        res.status(500).json({message: "Internal server error"});
+    }
 }

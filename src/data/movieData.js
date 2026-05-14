@@ -48,5 +48,13 @@ export async function findAwardWinners() {
 // El parámetro $options: "i" hace la búsqueda case-insensitive
 // Limitar a 20 resultados
 export async function findMoviesByTitle(query) {
+    const db = getDb();
 
+    const queryString = String(query);
+    const movies = await db.collection("movies")
+        .find({ title: { $regex: queryString, $options: "i" } })
+        .limit(20)
+        .toArray();
+    
+    return movies;
 }

@@ -17,5 +17,5 @@ export async function getAwardWinners() {
 
 // TODO (ejercicio 5): llamar a findMoviesByTitle con el query recibido y retornar el resultado
 export async function searchMoviesByTitle(query) {
-
+    return await findMoviesByTitle(query);
 }
